@@ -1,0 +1,29 @@
+﻿@model List<UserViewModel>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>UserName</th>
+            <th>Email</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach(var item in Model)
+        {
+            <tr>
+                <td>@item.UserId</td>
+                <td>@item.UserName</td>
+                <td>@item.UserId</td>
+            </tr>
+        }
+
+    </tbody>
+
+
+
+
+</table>
+

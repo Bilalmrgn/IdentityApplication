@@ -1,0 +1,48 @@
+﻿@model SignupViewModel
+
+<div class="container">
+    <div class="row min-vh-100 align-items-center justify-content-center">
+        <div class="col-12 col-sm-10 col-md-7 col-lg-5">
+
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <h1 class="h4 mb-1">Hesap Oluştur</h1>
+                    <p class="text-muted mb-4">Aşağıdaki bilgileri doldurun.</p>
+
+                    <form asp-controller="Home" asp-action="Signup" method="post">
+                        <div asp-validation-summary="All" class="text-danger"></div>
+
+                        <div class="mb-3">
+                            <label class="form-label" asp-for="UserName"></label>
+                            <input class="form-control" asp-for="UserName" />
+                            <span class="text-danger" asp-validation-for="UserName"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" asp-for="Email"></label>
+                            <input class="form-control" asp-for="Email" />
+                            <span class="text-danger" asp-validation-for="Email"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" asp-for="PhoneNumber"></label>
+                            <input class="form-control" asp-for="PhoneNumber" />
+                            <span class="text-danger" asp-validation-for="PhoneNumber"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" asp-for="Password"></label>
+                            <input class="form-control" asp-for="Password" />
+                            <span class="text-danger" asp-validation-for="Password"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">Kayıt Ol</button>
+                    </form>
+
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
