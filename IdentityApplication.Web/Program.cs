@@ -1,4 +1,6 @@
-﻿using IdentityApplication.Web.Models;
+﻿using IdentityApplication.Web.EmailService;
+using IdentityApplication.Web.Models;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -17,7 +19,9 @@ builder.Services.AddIdentity<User, Role>(options =>
     options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);//5 dakika sonra tekrar dene şeklinde olur
     options.Lockout.MaxFailedAccessAttempts = 5;//5 kez üst üste yanlış girerse kitlenecek
 
-}).AddEntityFrameworkStores<AppDbContext>();
+
+
+}).AddEntityFrameworkStores<AppDbContext>().AddDefaultTokenProviders();
 
 
 
@@ -34,9 +38,16 @@ builder.Services.ConfigureApplicationCookie(opt =>
     opt.ExpireTimeSpan = TimeSpan.FromMinutes(5); //cookie de 5 dakika tutulur
     opt.SlidingExpiration = true; // eğer kullanıcı siteye bir daha girerse örneğin 5 dk idi. bu bir kere daha girerse 5+5=10 dakika olur
 
-   
+
 });
 
+
+builder.Services.Configure<DataProtectionTokenProviderOptions>(opt =>
+{
+    opt.TokenLifespan = TimeSpan.FromHours(5); //5 saatlik token süresi ekledik
+});
+
+builder.Services.AddScoped<IEmailService, EmailService>();
 
 
 var app = builder.Build();
